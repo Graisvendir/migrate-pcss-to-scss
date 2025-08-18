@@ -1,0 +1,11 @@
+{
+  "scripts": {
+    "test": "vitest",
+    "test-watch": "vitest --watch=true",
+    "migrate": "ts-node"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "vitest": "^3.2.4"
+  }
+}
