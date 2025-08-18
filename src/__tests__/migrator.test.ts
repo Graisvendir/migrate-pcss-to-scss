@@ -1,6 +1,6 @@
 import { promises } from 'fs';
 import { describe, expect, it } from 'vitest';
-import { PcssToScssMigrator } from '../migrator';
+import { PcssToScssMigrator } from '../PcssToScssMigrator';
 
 describe('test', () => {
   it('test', async () => {
@@ -11,6 +11,6 @@ describe('test', () => {
       'utf8',
     );
 
-    expect(migrator.migrate(content)).toMatchSnapshot();
+    expect(migrator.migrateContent(content)).toMatchSnapshot();
   });
 });
