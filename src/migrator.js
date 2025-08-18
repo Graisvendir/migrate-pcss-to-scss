@@ -46,4 +46,12 @@ export class PcssToScssMigrator {
    * 5. ГОТОВО
    */
   walkDir() {}
+
+  /**
+   *
+   * @param {string} content
+   */
+  migrate(content) {
+    return content;
+  }
 }
