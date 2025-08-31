@@ -1,16 +1,16 @@
 import { promises } from 'fs';
 import { describe, expect, it } from 'vitest';
-import { PcssToScssMigrator } from '../PcssToScssMigrator';
+import { TextConverter } from '../TextConverter';
 
 describe('test', () => {
-  it('test', async () => {
-    const migrator = new PcssToScssMigrator();
+  it('Convert simple.pcss', async () => {
+    const migrator = new TextConverter();
     const rootDir = __dirname;
     const content = await promises.readFile(
       rootDir + '/test-files/simple.pcss',
       'utf8',
     );
 
-    expect(migrator.migrateContent(content)).toMatchSnapshot();
+    expect(migrator.convertText(content)).toMatchSnapshot();
   });
 });

@@ -1,11 +1,16 @@
 {
   "scripts": {
+    "build": "webpack",
     "test": "vitest",
     "test-watch": "vitest --watch=true",
     "migrate": "ts-node"
   },
   "devDependencies": {
-    "@types/node": "^24.3.0",
-    "vitest": "^3.2.4"
+    "@types/node": "24.3.0",
+    "ts-loader": "9.5.4",
+    "typescript": "5.9.2",
+    "vitest": "3.2.4",
+    "webpack": "5.101.3",
+    "webpack-cli": "6.0.1"
   }
 }
