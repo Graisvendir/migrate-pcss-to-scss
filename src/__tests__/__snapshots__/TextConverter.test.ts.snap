@@ -27,9 +27,9 @@ exports[`test > Convert simple.pcss 1`] = `
 }
 
 @mixin define_button($name, $hasBorder) {
-  .bm_btn.__btn_$(name) {
-  color: var(--btn-$(name)-color);
-  background: var(--btn-$(name)-bg);
+  .bm_btn.__btn_#{$name} {
+  color: var(--btn-#{$name}-color);
+  background: var(--btn-#{$name}-bg);
   @content;
 }
 
@@ -37,7 +37,7 @@ exports[`test > Convert simple.pcss 1`] = `
     padding-left: 16px;
     &::after {
         content: "";
-        background: url(/icons/$(name).png);
+        background: url(/icons/#{$name}.png);
     }
 }
 
@@ -60,10 +60,10 @@ exports[`test > Convert simple.pcss 1`] = `
 
 /* Циклы для генерации классов */
 @for $i from 1 to 6 {
-  .mt-$(i) {
+  .mt-#{$i} {
     margin-top: calc(var(--spacing-unit) * $i);
   }
-  .mb-$(i) {
+  .mb-#{$i} {
     margin-bottom: calc(var(--spacing-unit) * $i);
   }
 }
@@ -110,12 +110,12 @@ exports[`test > Convert simple.pcss 1`] = `
 
 /* Еще один пример с циклом для сетки */
 @for $i from 1 to 12 {
-  .col-$(i) {
+  .col-#{$i} {
     width: calc(100% / 12 * $i);
   }
 
   @include responsive(small){
-    .col-$(i) {
+    .col-#{$i} {
       width: 100%;
     }
   }

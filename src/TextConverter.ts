@@ -14,12 +14,12 @@ export class TextConverter {
 
   constructor() {
     this.converters = [
-      new ImportsConverter(),
+      new ImportsConverter(), // TODO: возможно, надо делать отдельно
       new InterpolationConverter(),
-      new CalculationsConverter(),
-      new MediaQueriesConverter(),
+      new CalculationsConverter(), // TODO
+      new MediaQueriesConverter(), // TODO
       new MixinsConverter(),
-      new VariablesConverter(),
+      new VariablesConverter(), // TODO
     ];
   }
 
