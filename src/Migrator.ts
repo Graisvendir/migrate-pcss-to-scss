@@ -1,11 +1,7 @@
 import { TextConverter } from './TextConverter';
-// import { readdirSync, statSync, readFile, writeFile } from 'fs';
+import { FileReader } from './FileReader';
 
-// import { extname, join } from 'path';
-// import { promisify } from 'util';
-
-const { readdirSync, statSync, readFile, writeFile } = require('fs');
-const { extname, join } = require('path');
+const { readFile, writeFile } = require('fs');
 const { promisify } = require('util');
 
 const readFileAsync = promisify(readFile);
@@ -27,7 +23,7 @@ export class Migrator {
    */
   async run() {
     const callDirectory = process.cwd();
-    const directoryWalker = new Migrator();
+    const directoryWalker = new FileReader();
     const pcssFiles = directoryWalker.getFiles(callDirectory);
 
     for (const filePath of pcssFiles) {
@@ -36,31 +32,5 @@ export class Migrator {
 
       await writeFileAsync(newFileContent, filePath);
     }
-  }
-
-  /**
-   * Get file list.
-   * Recursively walk by tree. BFS.
-   */
-  private getFiles(dir: string): string[] {
-    return this.processDirectory(dir, dir);
-  }
-
-  private processDirectory(currentDir: string, baseDir: string): string[] {
-    const files = readdirSync(currentDir);
-    const collectedFilePaths: string[] = [];
-
-    files.forEach((file) => {
-      const fullPath = join(currentDir, file);
-      const stat = statSync(fullPath);
-
-      if (stat.isDirectory()) {
-        collectedFilePaths.push(...this.processDirectory(fullPath, baseDir));
-      } else if (extname(file) === '.pcss') {
-        collectedFilePaths.push(fullPath);
-      }
-    });
-
-    return collectedFilePaths;
   }
 }

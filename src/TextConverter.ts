@@ -34,6 +34,6 @@ export class TextConverter {
       convertedText = converter.convert(convertedText);
     });
 
-    return text;
+    return convertedText;
   }
 }
