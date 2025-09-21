@@ -17,7 +17,7 @@ export class TextConverter {
       new ImportsConverter(), // TODO: возможно, надо делать отдельно
       new InterpolationConverter(),
       new CalculationsConverter(), // TODO
-      new MediaQueriesConverter(), // TODO
+      new MediaQueriesConverter(),
       new MixinsConverter(),
       new VariablesConverter(), // TODO
     ];

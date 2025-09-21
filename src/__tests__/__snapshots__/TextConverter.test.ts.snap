@@ -130,5 +130,36 @@ exports[`test > Convert simple.pcss 1`] = `
     border-radius: var(--border-radius);
   }
 }
-"
+
+/* Определяем кастомные медиа-запросы */
+$mobile: "(width <= 767px)";
+$tablet: "(width >= 768px) and (width <= 1023px)";
+$desktop: "(width >= 1024px)";
+
+/* Используем их */
+.container {
+  padding: 20px;
+  background: #f0f0f0;
+}
+
+@media #{$mobile} {
+  .container {
+    padding: 10px;
+    background: #ffe0e0;
+  }
+}
+
+@media #{$tablet} {
+  .container {
+    padding: 15px;
+    background: #e0ffe0;
+  }
+}
+
+@media #{$desktop} {
+  .container {
+    padding: 25px;
+    background: #e0e0ff;
+  }
+}"
 `;
