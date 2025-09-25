@@ -1,17 +1,12 @@
-/* Переменные */
+/* Локальные переменные */
 :root {
-  --primary-color: #3498db;
-  --secondary-color: #2ecc71;
-  --text-color: #333;
-  --spacing-unit: 8px;
-  --border-radius: 4px;
-  --transition-time: 0.3s;
+  --padding-multiplier: 2;
 }
 
 /* Миксины */
 @define-mixin button $bg-color, $text-color: white {
   display: inline-block;
-  padding: calc(var(--spacing-unit) * 2) calc(var(--spacing-unit) * 4);
+  padding: calc(var(--spacing-unit) * var(--padding-multiplier)) calc(var(--spacing-unit) * var(--padding-multiplier)); // Эти коменты тоже нельзя терять
   background-color: $bg-color;
   color: $text-color;
   border-radius: var(--border-radius);

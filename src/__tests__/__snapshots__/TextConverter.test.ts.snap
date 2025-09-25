@@ -1,20 +1,15 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`test > Convert simple.pcss 1`] = `
-"/* Переменные */
+exports[`test > Convert simple.pcss > simpleContent 1`] = `
+"/* Локальные переменные */
 :root {
-  --primary-color: #3498db;
-  --secondary-color: #2ecc71;
-  --text-color: #333;
-  --spacing-unit: 8px;
-  --border-radius: 4px;
-  --transition-time: 0.3s;
+  --padding-multiplier: 2;
 }
 
 /* Миксины */
 @mixin button($bg-color, $text-color: white) {
   display: inline-block;
-  padding: calc(var(--spacing-unit) * 2) calc(var(--spacing-unit) * 4);
+  padding: calc(var(--spacing-unit) * var(--padding-multiplier)) calc(var(--spacing-unit) * var(--padding-multiplier)); // Эти коменты тоже нельзя терять
   background-color: $bg-color;
   color: $text-color;
   border-radius: var(--border-radius);
@@ -161,5 +156,25 @@ $desktop: "(width >= 1024px)";
     padding: 25px;
     background: #e0e0ff;
   }
+}"
+`;
+
+exports[`test > Convert simple.pcss > variablesContent 1`] = `
+"/* Цвета */
+:root {
+  --primary-color: #3498db;
+  --secondary-color: #2ecc71;
+  --text-color: #333;
+
+  --transparent-text-color: lighten(var(--text-color), 70%);
+}
+
+/* Разметка */
+:root {
+  --spacing-unit: 8px;
+  --border-radius: 4px; /* Коменты бы не потерять */
+  --transition-time: 0.3s;
+
+  --animation-time: var(--transition-time);
 }"
 `;
