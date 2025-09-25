@@ -2,9 +2,10 @@
 
 exports[`test > Convert simple.pcss > simpleContent 1`] = `
 "/* Локальные переменные */
-:root {
-  --padding-multiplier: 2;
-}
+
+$padding_multiplier: 2;
+
+
 
 /* Миксины */
 @mixin button($bg-color, $text-color: white) {
@@ -170,11 +171,18 @@ exports[`test > Convert simple.pcss > variablesContent 1`] = `
 }
 
 /* Разметка */
-:root {
-  --spacing-unit: 8px;
-  --border-radius: 4px; /* Коменты бы не потерять */
-  --transition-time: 0.3s;
 
-  --animation-time: var(--transition-time);
-}"
+$primary_color: #3498db;
+$secondary_color: #2ecc71;
+$text_color: #333;
+
+$transparent_text_color: lighten($text_color, 70%);
+
+$spacing_unit: 8px;
+$border_radius: 4px; /* Коменты бы не потерять */
+$transition_time: 0.3s;
+
+$animation_time: $transition_time;
+
+"
 `;

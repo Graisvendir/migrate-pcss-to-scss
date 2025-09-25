@@ -8,7 +8,7 @@ import { IConverter } from './IConverter';
  * font: 16px/$var
  * и это превращалось в
  * font: 9.5234728px;
- * с calc такая же беда
+ * с calc такая же беда.
  */
 export class CalculationsConverter implements IConverter {
   public convert(content: string): string {

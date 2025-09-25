@@ -3,7 +3,7 @@ import { CalculationsConverter } from './converters/CalculationsConverter';
 import { InterpolationConverter } from './converters/InterpolationConverter';
 import { MediaQueriesConverter } from './converters/MediaQueriesConverter';
 import { MixinsConverter } from './converters/MixinsConverter';
-import { VariablesConverter } from './converters/VariablesConverter';
+import { VariablesConverter } from './converters/VariableConverter/VariablesConverter';
 import type { IConverter } from './converters/IConverter';
 
 /**
