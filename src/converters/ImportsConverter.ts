@@ -6,6 +6,8 @@ import { IConverter } from './IConverter';
  */
 export class ImportsConverter implements IConverter {
   public convert(content: string): string {
-    return content;
+    return content
+      .replace(/(from\s+['"]|import\s+['"])(.*?)\.pcss(['"])/g, '$1$2.scss$3')
+      .replace(/(['"])(.*?)\.pcss(['"])/g, '$1$2.scss$3');
   }
 }

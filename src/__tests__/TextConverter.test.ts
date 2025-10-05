@@ -15,6 +15,14 @@ describe('test', () => {
       rootDir + '/test-files/simple.pcss',
       'utf8',
     );
+    const tsContent = await promises.readFile(
+      rootDir + '/test-files/some-ts-code.ts',
+      'utf8',
+    );
+    const tsxContent = await promises.readFile(
+      rootDir + '/test-files/some-tsx-code.tsx',
+      'utf8',
+    );
 
     expect(migrator.convertText(variablesContent)).toMatchSnapshot(
       'variablesContent',
@@ -22,5 +30,7 @@ describe('test', () => {
     expect(migrator.convertText(simpleContent)).toMatchSnapshot(
       'simpleContent',
     );
+    expect(migrator.convertText(tsContent)).toMatchSnapshot('ts');
+    expect(migrator.convertText(tsxContent)).toMatchSnapshot('tsx');
   });
 });

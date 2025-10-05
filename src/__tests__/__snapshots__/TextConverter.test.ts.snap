@@ -2,6 +2,8 @@
 
 exports[`test > Convert simple.pcss > simpleContent 1`] = `
 "/* Локальные переменные */
+@import "./variables.scss";
+
 
 $padding_multiplier: 2;
 
@@ -158,6 +160,24 @@ $desktop: "(width >= 1024px)";
     background: #e0e0ff;
   }
 }"
+`;
+
+exports[`test > Convert simple.pcss > ts 1`] = `
+"import axios from 'axios';
+import './simple.scss';
+
+function request() {}
+"
+`;
+
+exports[`test > Convert simple.pcss > tsx 1`] = `
+"import React from 'react';
+import './simple.scss';
+
+export const SomeComponent = () => {
+  return <div></div>;
+};
+"
 `;
 
 exports[`test > Convert simple.pcss > variablesContent 1`] = `
