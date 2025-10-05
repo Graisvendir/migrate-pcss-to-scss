@@ -10,12 +10,12 @@ $padding_multiplier: 2;
 /* Миксины */
 @mixin button($bg-color, $text-color: white) {
   display: inline-block;
-  padding: calc(var(--spacing-unit) * var(--padding-multiplier)) calc(var(--spacing-unit) * var(--padding-multiplier)); // Эти коменты тоже нельзя терять
+  padding: calc($spacing_unit * $padding_multiplier) calc($spacing_unit * $padding_multiplier); // Эти коменты тоже нельзя терять
   background-color: $bg-color;
   color: $text-color;
-  border-radius: var(--border-radius);
+  border-radius: $border_radius;
   text-decoration: none;
-  transition: background-color var(--transition-time);
+  transition: background-color $transition_time;
 
   &:hover {
     background-color: color($bg-color lightness(+10%));
@@ -57,24 +57,24 @@ $padding_multiplier: 2;
 /* Циклы для генерации классов */
 @for $i from 1 to 6 {
   .mt-#{$i} {
-    margin-top: calc(var(--spacing-unit) * $i);
+    margin-top: calc($spacing_unit * $i);
   }
   .mb-#{$i} {
-    margin-bottom: calc(var(--spacing-unit) * $i);
+    margin-bottom: calc($spacing_unit * $i);
   }
 }
 
 /* Применение миксинов */
 .button {
-  @include button(var(--primary-color));
+  @include button($primary_color);
 
   &-secondary {
-    @include button(var(--secondary-color));
+    @include button($secondary_color);
   }
 
   &-outline {
-    @include button(transparent, var(--primary-color));
-    border: 1px solid var(--primary-color);
+    @include button(transparent, $primary_color);
+    border: 1px solid $primary_color;
   }
 }
 
@@ -119,11 +119,11 @@ $padding_multiplier: 2;
 
 /* Условное применение стилей */
 .card {
-  padding: var(--spacing-unit);
+  padding: $spacing_unit;
   border: 1px solid #eee;
 
-  @if var(--border-radius) > 0 {
-    border-radius: var(--border-radius);
+  @if $border_radius > 0 {
+    border-radius: $border_radius;
   }
 }
 
@@ -162,15 +162,6 @@ $desktop: "(width >= 1024px)";
 
 exports[`test > Convert simple.pcss > variablesContent 1`] = `
 "/* Цвета */
-:root {
-  --primary-color: #3498db;
-  --secondary-color: #2ecc71;
-  --text-color: #333;
-
-  --transparent-text-color: lighten(var(--text-color), 70%);
-}
-
-/* Разметка */
 
 $primary_color: #3498db;
 $secondary_color: #2ecc71;

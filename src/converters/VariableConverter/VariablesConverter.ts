@@ -28,12 +28,12 @@ export class VariablesConverter implements IConverter {
     const transformedBlock = this.transformRootBlock(
       extractionResult.rootBlocksContent,
     );
-
-    return (
+    const newContent =
       content.slice(0, extractionResult.rootBlockStartPosition) +
       transformedBlock +
-      content.slice(extractionResult.rootBlockEndPosition)
-    );
+      content.slice(extractionResult.rootBlockEndPosition);
+
+    return this.replaceVariableNames(newContent);
   }
 
   /**
@@ -48,7 +48,7 @@ export class VariablesConverter implements IConverter {
    */
   private extractRootContent(content: string): TRootContentParseResult {
     const rootBlocksContent = [];
-    let rootBlockStartPosition = 0;
+    let rootBlockStartPosition = null;
     let rootBlockEndPosition = 0;
     let pos = 0;
 
@@ -58,7 +58,9 @@ export class VariablesConverter implements IConverter {
         break;
       }
 
-      rootBlockStartPosition = rootStart;
+      if (rootBlockStartPosition === null) {
+        rootBlockStartPosition = rootStart;
+      }
 
       let braceOpen = content.indexOf('{', rootStart);
       if (braceOpen === -1) {
@@ -91,7 +93,11 @@ export class VariablesConverter implements IConverter {
       }
     }
 
-    return { rootBlockStartPosition, rootBlocksContent, rootBlockEndPosition };
+    return {
+      rootBlockStartPosition: rootBlockStartPosition || 0,
+      rootBlocksContent,
+      rootBlockEndPosition,
+    };
   }
 
   /**
@@ -135,11 +141,11 @@ export class VariablesConverter implements IConverter {
       const varMatch = line.match(/^\s*--([\w-]+)\s*:\s*(.+?);/);
 
       if (!varMatch) {
-        return line.trimStart();
+        return this.replaceVariableNames(line).trimStart();
       }
 
       const [varFullMatch, varName, rawValue] = varMatch;
-      const value = this.replaceVarUsage(rawValue);
+      const value = this.replaceVariableNames(rawValue);
 
       /**
        * Могли обрезать коменты, которые были в конце строки. Вернем их
@@ -155,8 +161,8 @@ export class VariablesConverter implements IConverter {
     return transformedBlock;
   }
 
-  private replaceVarUsage(value: string): string {
-    return value.replace(/var\(--([\w-]+)\)/g, (match, name: string) => {
+  private replaceVariableNames(value: string): string {
+    return value.replaceAll(/var\(--([\w-]+)\)/g, (match, name: string) => {
       return this.variableDefinitions.has(name)
         ? `$${this.transformVarName(name)}`
         : match;
