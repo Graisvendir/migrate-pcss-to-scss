@@ -1,8 +1,8 @@
 import { TextConverter } from './TextConverter';
 import { FileReader } from './FileReader';
 
-const { readFile, writeFile } = require('fs');
-const { promisify } = require('util');
+import { readFile, writeFile } from 'fs';
+import { promisify } from 'util';
 
 const readFileAsync = promisify(readFile);
 const writeFileAsync = promisify(writeFile);
@@ -24,7 +24,7 @@ export class Migrator {
   async run() {
     const callDirectory = process.cwd();
     const directoryWalker = new FileReader();
-    const pcssFiles = directoryWalker.getFiles(callDirectory);
+    const pcssFiles = directoryWalker.getFilePaths(callDirectory);
 
     for (const filePath of pcssFiles) {
       const fileContent = await readFileAsync(filePath, 'utf8');

@@ -1,13 +1,23 @@
 const path = require('path');
 
 module.exports = {
+  target: 'node',
   mode: 'production',
-  entry: './src/MigrationRunner.ts',
+  entry: {
+    migrator: './src/MigrationRunner.ts',
+  },
   module: {
     rules: [
       {
         test: /\.ts$/,
-        use: 'ts-loader',
+        use: [
+          {
+            loader: 'ts-loader',
+            options: {
+              configFile: 'tsconfig.webpack.json',
+            },
+          },
+        ],
         exclude: /node_modules/,
       },
     ],
