@@ -17,6 +17,7 @@ export class VariablesConverter implements IConverter {
   private variableDefinitions: Map<string, string> = new Map();
 
   public convert(content: string): string {
+    // TODO: не корректно работает. Контекст надо грузить в память раньше. Иначе начинает переводить файлы раньше, чем узнает об определении переменных(
     const extractionResult = this.extractRootContent(content);
 
     if (!extractionResult.rootBlocksContent.length) {
