@@ -30,7 +30,7 @@ export class Migrator {
       const fileContent = await readFileAsync(filePath, 'utf8');
       const newFileContent = this.converter.convertText(fileContent);
 
-      await writeFileAsync(newFileContent, filePath);
+      await writeFileAsync(filePath, newFileContent);
     }
   }
 }
