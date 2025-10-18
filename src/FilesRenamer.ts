@@ -15,6 +15,7 @@ export class FilesRenamer {
     const pcssFiles = directoryWalker.getFilePaths(callDirectory);
 
     for (const filePath of pcssFiles) {
+      // TODO: через Promise.all можно ускорить
       const content = await readFileAsync(filePath, 'utf8');
       const newFilePath = filePath.replace(/\.pcss$/, '.scss');
 
