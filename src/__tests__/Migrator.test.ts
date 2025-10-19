@@ -1,6 +1,6 @@
 const mocks = vi.hoisted(() => {
   return {
-    writeFileMock: vi.fn((file, data, callback) => {
+    writeFileMock: vi.fn((_file, _data, callback) => {
       callback(null);
     }),
   };
@@ -17,6 +17,7 @@ vi.mock('fs', async () => {
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Migrator } from '../Migrator';
+import { relative } from 'path';
 
 afterEach(() => {
   vi.clearAllMocks();
@@ -28,7 +29,15 @@ describe('test', () => {
 
     await migrator.run();
 
-    // expect(mocks.writeFileMock.mock.calls.length).toBe(6);
-    expect(mocks.writeFileMock.mock.calls).toMatchSnapshot();
+    // Normalize paths in snapshot so it does not depend on absolute paths in CI or local env
+    const normalized = mocks.writeFileMock.mock.calls.map((call: any[]) => {
+      const copy = [...call];
+      if (typeof copy[0] === 'string') {
+        copy[0] = relative(process.cwd(), copy[0]);
+      }
+      return copy;
+    });
+
+    expect(normalized).toMatchSnapshot();
   });
 });
