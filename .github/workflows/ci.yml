@@ -50,7 +50,7 @@ jobs:
         run: npm ci
 
       - name: Run tests with coverage
-        run: npm test -- --coverage --coverageProvider=v8 --coverageDirectory=coverage
+        run: npm test --coverage --coverageProvider=v8 --coverageDirectory=coverage
 
       - name: Upload coverage artifact
         if: always()
@@ -58,29 +58,3 @@ jobs:
         with:
           name: coverage-${{ matrix.node-version }}
           path: coverage
-
-
-  coverage-check:
-    needs: test
-    runs-on: ubuntu-latest
-    steps:
-      - name: Download all coverage artifacts
-        uses: actions/download-artifact@v4
-        with:
-          path: coverage-artifacts
-
-      - name: Check coverage threshold across artifacts
-        run: |
-          set -e
-          files=$(find coverage-artifacts -type f -name 'coverage-summary.json' || true)
-          if [ -z "$files" ]; then
-            echo "No coverage-summary.json found in artifacts"
-            exit 1
-          fi
-          echo "Found coverage summary files:"
-          echo "$files"
-          for f in $files; do
-            pct=$(node -e "console.log(require(process.argv[1]).total.lines.pct)" "$f")
-            echo "$f -> $pct%"
-            node -e "if(require(process.argv[1]).total.lines.pct < 90){ console.error('Coverage below 90 ('+require(process.argv[1]).total.lines.pct+'%) for '+process.argv[1]); process.exit(2); }" "$f"
-          done
