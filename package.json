@@ -14,9 +14,14 @@
     "migrate": "ts-node"
   },
   "files": [
-    "dist"
+    "dist",
+    "bin"
   ],
-  "main": "dist/migrator.js",
+  "bin": {
+    "pcss-to-scss-migrator": "bin/pcss-to-scss-migrator.js",
+    "pcss-to-scss-files-renamer": "bin/pcss-to-scss-files-renamer.js"
+  },
+  "main": "dist/index.js",
   "repository": {
     "type": "git",
     "url": "https://github.com/Graisvendir/migrate-pcss-to-scss.git"

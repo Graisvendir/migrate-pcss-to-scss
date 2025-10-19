@@ -6,9 +6,11 @@ export default defineConfig({
     target: 'node18',
     outDir: 'dist',
     lib: {
-      entry: path.resolve(__dirname, 'src/MigrationRunner.ts'),
+      entry: {
+        index: path.resolve(__dirname, 'src/index.ts'),
+      },
       formats: ['cjs'],
-      fileName: () => 'migrator.js',
+      fileName: () => '[name].js',
     },
     rollupOptions: {
       external: ['fs', 'path', 'util'],
