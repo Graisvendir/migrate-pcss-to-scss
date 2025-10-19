@@ -26,11 +26,28 @@ export class Migrator {
     const directoryWalker = new FileReader();
     const pcssFiles = directoryWalker.getFilePaths(callDirectory);
 
-    for (const filePath of pcssFiles) {
-      const fileContent = await readFileAsync(filePath, 'utf8');
-      const newFileContent = this.converter.convertText(fileContent);
+    // TODO: как себя поведет на 10000 обработок файлов? Надо бы разбить на чанки
+    const beforeStartPromises = pcssFiles.map((filePath) => {
+      return this.beforeStartProcess(filePath);
+    });
 
-      await writeFileAsync(filePath, newFileContent);
+    await Promise.all(beforeStartPromises);
+
+    // TODO: Promise.all, но аккуратно, с чанками. И непонятно, как тесты править
+    for (const filePath of pcssFiles) {
+      await this.migrate(filePath);
     }
+  }
+
+  private async beforeStartProcess(filePath: string) {
+    const fileContent = await readFileAsync(filePath, 'utf8');
+    this.converter.beforeStartMigrationProcess(fileContent);
+  }
+
+  private async migrate(filePath: string) {
+    const fileContent = await readFileAsync(filePath, 'utf8');
+    const newFileContent = this.converter.convertText(fileContent);
+
+    await writeFileAsync(filePath, newFileContent);
   }
 }

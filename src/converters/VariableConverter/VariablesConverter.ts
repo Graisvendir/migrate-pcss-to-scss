@@ -1,4 +1,5 @@
 import { IConverter } from '../IConverter';
+import { IBeforeStartMigrationConverter } from '../Interface/IBeforeStartMigrationConverter';
 import { TRootContentParseResult } from './types';
 
 const ROOT_BLOCK_VARIABLE_REGEX = /^\s*--([\w-]+)\s*:\s*(.+);/gm;
@@ -13,18 +14,32 @@ const ROOT_BLOCK_VARIABLE_REGEX = /^\s*--([\w-]+)\s*:\s*(.+);/gm;
  * 2. Объявление pcss переменных может лежать в отдельных файлах от их использований. Соответственно, контекст надо сохранять между файлами.
  * 3. В одном файле может быть несколько :root блоков
  */
-export class VariablesConverter implements IConverter {
+export class VariablesConverter
+  implements IConverter, IBeforeStartMigrationConverter
+{
   private variableDefinitions: Map<string, string> = new Map();
 
-  public convert(content: string): string {
-    // TODO: не корректно работает. Контекст надо грузить в память раньше. Иначе начинает переводить файлы раньше, чем узнает об определении переменных(
+  /**
+   * До старта миграции выполняем парсинг переменных в root блоках.
+   * @param content
+   * @returns
+   */
+  beforeMigrationProcess(content: string): void {
     const extractionResult = this.extractRootContent(content);
 
     if (!extractionResult.rootBlocksContent.length) {
-      return content;
+      return;
     }
 
     this.parseRootBlocksVariableDefinitions(extractionResult);
+  }
+
+  public convert(content: string): string {
+    const extractionResult = this.extractRootContent(content);
+
+    if (!extractionResult.rootBlocksContent.length) {
+      return this.replaceVariableNames(content);
+    }
 
     const transformedBlock = this.transformRootBlock(
       extractionResult.rootBlocksContent,

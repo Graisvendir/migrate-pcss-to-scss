@@ -5,22 +5,33 @@ import { MediaQueriesConverter } from './converters/MediaQueriesConverter';
 import { MixinsConverter } from './converters/MixinsConverter';
 import { VariablesConverter } from './converters/VariableConverter/VariablesConverter';
 import type { IConverter } from './converters/IConverter';
+import { IBeforeStartMigrationConverter } from './converters/Interface/IBeforeStartMigrationConverter';
 
 /**
  * Конвертирует текст из PCSS в SCSS синтаксис.
  */
 export class TextConverter {
   private converters: IConverter[];
+  private beforeMigrationConverters: IBeforeStartMigrationConverter[];
 
   constructor() {
+    const variableConverter = new VariablesConverter();
+
+    this.beforeMigrationConverters = [variableConverter];
     this.converters = [
-      new ImportsConverter(), // TODO: возможно, надо делать отдельно
+      new ImportsConverter(),
       new InterpolationConverter(),
       new CalculationsConverter(), // TODO
       new MediaQueriesConverter(),
       new MixinsConverter(),
-      new VariablesConverter(), // TODO
+      variableConverter,
     ];
+  }
+
+  beforeStartMigrationProcess(text: string) {
+    this.beforeMigrationConverters.forEach((converter) => {
+      converter.beforeMigrationProcess(text);
+    });
   }
 
   /**

@@ -1,0 +1,209 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`test > All files in directory 1`] = `
+[
+  [
+    "/home/merikak/work/projects/migrate-pcss-to-scss/src/__tests__/test-files/simple.pcss",
+    "/* Локальные переменные */
+@import "./variables.scss";
+
+
+$padding_multiplier: 2;
+
+
+
+/* Миксины */
+@mixin button($bg-color, $text-color: white) {
+  display: inline-block;
+  padding: calc($spacing_unit * $padding_multiplier) calc($spacing_unit * $padding_multiplier); // Эти коменты тоже нельзя терять
+  background-color: $bg-color;
+  color: $text-color;
+  border-radius: $border_radius;
+  text-decoration: none;
+  transition: background-color $transition_time;
+
+  &:hover {
+    background-color: color($bg-color lightness(+10%));
+  }
+}
+
+@mixin define_button($name, $hasBorder) {
+  .bm_btn.__btn_#{$name} {
+    color: var(--btn-#{$name}-color);
+    background: var(--btn-#{$name}-bg);
+    @content;
+  }
+}
+
+@mixin icon($name) {
+  padding-left: 16px;
+
+  &::after {
+    content: "";
+    background: url(/icons/#{$name}.png);
+  }
+}
+
+/* Условные стили с @if */
+@mixin responsive($size) {
+  @if $size == small {
+    @media (max-width: 600px) {
+      @content;
+    }
+  } @else if $size == medium {
+    @media (max-width: 900px) {
+      @content;
+    }
+  } @else {
+    @media (min-width: 901px) {
+      @content;
+    }
+  }
+}
+
+/* Циклы для генерации классов */
+@for $i from 1 to 6 {
+  .mt-#{$i} {
+    margin-top: calc($spacing_unit * $i);
+  }
+  .mb-#{$i} {
+    margin-bottom: calc($spacing_unit * $i);
+  }
+}
+
+/* Применение миксинов */
+.button {
+  @include button($primary_color);
+
+  &-secondary {
+    @include button($secondary_color);
+  }
+
+  &-outline {
+    @include button(transparent, $primary_color);
+    border: 1px solid $primary_color;
+  }
+}
+
+@include font_face(600, "Mont", normal, /fonts/mont/600/latin){
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+
+@keyframes anim_tab_show {
+  0% {
+    @include start_state_tab();
+  }
+
+  100% {
+    @include stop_state_tab();
+  }
+}
+
+/* Применение условий */
+.header {
+  font-size: 24px;
+
+  @include responsive(small){
+    font-size: 18px;
+  }
+}
+
+/* Еще один пример с циклом для сетки */
+@for $i from 1 to 12 {
+  .col-#{$i} {
+    width: calc(100% / 12 * $i);
+  }
+
+  @include responsive(small){
+    .col-#{$i} {
+      width: 100%;
+    }
+  }
+}
+
+/* Условное применение стилей */
+.card {
+  padding: $spacing_unit;
+  border: 1px solid #eee;
+
+  @if $border_radius > 0 {
+    border-radius: $border_radius;
+  }
+}
+
+/* Определяем кастомные медиа-запросы */
+$mobile: "(width <= 767px)";
+$tablet: "(width >= 768px) and (width <= 1023px)";
+$desktop: "(width >= 1024px)";
+
+/* Используем их */
+.container {
+  padding: 20px;
+  background: #f0f0f0;
+}
+
+@media #{$mobile} {
+  .container {
+    padding: 10px;
+    background: #ffe0e0;
+  }
+}
+
+@media #{$tablet} {
+  .container {
+    padding: 15px;
+    background: #e0ffe0;
+  }
+}
+
+@media #{$desktop} {
+  .container {
+    padding: 25px;
+    background: #e0e0ff;
+  }
+}",
+    [Function],
+  ],
+  [
+    "/home/merikak/work/projects/migrate-pcss-to-scss/src/__tests__/test-files/variables.pcss",
+    "/* Цвета */
+
+$primary_color: #3498db;
+$secondary_color: #2ecc71;
+$text_color: #333;
+
+$transparent_text_color: lighten($text_color, 70%);
+
+$spacing_unit: 8px;
+$border_radius: 4px; /* Коменты бы не потерять */
+$transition_time: 0.3s;
+
+$animation_time: $transition_time;
+
+",
+    [Function],
+  ],
+  [
+    "/home/merikak/work/projects/migrate-pcss-to-scss/src/__tests__/test-files/widget/_common.pcss",
+    "@import "../variables.scss";
+
+.some-widget {
+  display: flex;
+  padding: $spacing_unit;
+}",
+    [Function],
+  ],
+  [
+    "/home/merikak/work/projects/migrate-pcss-to-scss/src/__tests__/test-files/widget/rtl.pcss",
+    "@import "./_common.scss";
+
+.some-widget {
+  direction: rtl;
+}",
+    [Function],
+  ],
+]
+`;
