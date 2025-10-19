@@ -3,7 +3,7 @@
 exports[`test > All files in directory 1`] = `
 [
   [
-    "/home/merikak/work/projects/migrate-pcss-to-scss/src/__tests__/test-files/simple.pcss",
+    "src/__tests__/test-files/simple.pcss",
     "/* Локальные переменные */
 @import "./variables.scss";
 
@@ -168,7 +168,7 @@ $desktop: "(width >= 1024px)";
     [Function],
   ],
   [
-    "/home/merikak/work/projects/migrate-pcss-to-scss/src/__tests__/test-files/variables.pcss",
+    "src/__tests__/test-files/variables.pcss",
     "/* Цвета */
 
 $primary_color: #3498db;
@@ -187,7 +187,7 @@ $animation_time: $transition_time;
     [Function],
   ],
   [
-    "/home/merikak/work/projects/migrate-pcss-to-scss/src/__tests__/test-files/widget/_common.pcss",
+    "src/__tests__/test-files/widget/_common.pcss",
     "@import "../variables.scss";
 
 .some-widget {
@@ -197,7 +197,7 @@ $animation_time: $transition_time;
     [Function],
   ],
   [
-    "/home/merikak/work/projects/migrate-pcss-to-scss/src/__tests__/test-files/widget/rtl.pcss",
+    "src/__tests__/test-files/widget/rtl.pcss",
     "@import "./_common.scss";
 
 .some-widget {
