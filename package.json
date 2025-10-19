@@ -1,17 +1,40 @@
 {
+  "name": "migrate-pcss-to-scss",
+  "version": "0.1.0",
+  "description": "Tool to migrate .pcss files to .scss (PostCSS to SCSS conversion).",
+  "author": {
+    "name": "Merikak",
+    "email": "merikak@yandex.ru"
+  },
   "scripts": {
     "build": "tsc --noEmit --project tsconfig.build.json && vite build",
+    "prepare": "npm run build",
     "test": "vitest",
     "test-watch": "vitest --watch=true",
     "migrate": "ts-node"
   },
+  "files": ["dist"],
+  "main": "dist/migrator.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Graisvendir/migrate-pcss-to-scss.git"
+  },
+  "keywords": ["pcss", "scss", "migration", "postcss", "css"],
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/Graisvendir/migrate-pcss-to-scss/issues"
+  },
+  "homepage": "https://github.com/Graisvendir/migrate-pcss-to-scss#readme",
+  "publishConfig": {
+    "access": "public"
+  },
   "devDependencies": {
     "@types/node": "24.3.0",
-    "ts-loader": "9.5.4",
     "typescript": "5.9.2",
     "vitest": "3.2.4",
-    "webpack": "5.101.3",
-    "webpack-cli": "6.0.1",
     "vite": "7.1.10"
   }
 }
