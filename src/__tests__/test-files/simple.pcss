@@ -22,17 +22,19 @@
 
 @define-mixin define_button $name, $hasBorder {
   .bm_btn.__btn_$(name) {
-  color: var(--btn-$(name)-color);
-  background: var(--btn-$(name)-bg);
-  @mixin-content;
+    color: var(--btn-$(name)-color);
+    background: var(--btn-$(name)-bg);
+    @mixin-content;
+  }
 }
 
 @define-mixin icon $name {
-    padding-left: 16px;
-    &::after {
-        content: "";
-        background: url(/icons/$(name).png);
-    }
+  padding-left: 16px;
+
+  &::after {
+    content: "";
+    background: url(/icons/$(name).png);
+  }
 }
 
 /* Условные стили с @if */
@@ -77,20 +79,20 @@
 }
 
 @mixin font_face 600, "Mont", normal, /fonts/mont/600/latin {
-    unicode-range:
-        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-        U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
-        U+FEFF, U+FFFD;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
 }
 
 @keyframes anim_tab_show {
-    0% {
-        @mixin start_state_tab;
-    }
+  0% {
+    @mixin start_state_tab;
+  }
 
-    100% {
-        @mixin stop_state_tab;
-    }
+  100% {
+    @mixin stop_state_tab;
+  }
 }
 
 /* Применение условий */
