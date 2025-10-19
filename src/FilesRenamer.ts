@@ -1,9 +1,5 @@
 import { FileReader } from './FileReader';
-import { readFile, writeFile } from 'fs';
-import { promisify } from 'util';
-
-const readFileAsync = promisify(readFile);
-const writeFileAsync = promisify(writeFile);
+import { promises } from 'fs';
 
 /**
  *
@@ -16,10 +12,10 @@ export class FilesRenamer {
 
     for (const filePath of pcssFiles) {
       // TODO: через Promise.all можно ускорить
-      const content = await readFileAsync(filePath, 'utf8');
+      const content = await promises.readFile(filePath, 'utf8');
       const newFilePath = filePath.replace(/\.pcss$/, '.scss');
 
-      await writeFileAsync(newFilePath, content, 'utf8');
+      await promises.writeFile(newFilePath, content, 'utf8');
     }
   }
 }
