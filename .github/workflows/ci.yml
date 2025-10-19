@@ -50,7 +50,7 @@ jobs:
         run: npm ci
 
       - name: Run tests with coverage
-        run: npm test --coverage --coverageProvider=v8 --coverageDirectory=coverage
+        run: npm test
 
       - name: Upload coverage artifact
         if: always()
