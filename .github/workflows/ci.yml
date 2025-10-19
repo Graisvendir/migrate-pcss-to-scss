@@ -26,14 +26,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run tests
-        run: npm test --silent
+      - name: Build
+        run: npm run build
 
-      - name: Upload vitest snapshot results (if any)
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: vitest-logs
-          path: |
-            ./node_modules/.cache/vitest
-            ./coverage || ./coverage/**
+      - name: Run tests
+        run: npm test
