@@ -1,8 +1,8 @@
 import { TextConverter } from './TextConverter';
 import { FileReader } from './FileReader';
 
-const { readFile, writeFile } = require('fs');
-const { promisify } = require('util');
+import { readFile, writeFile } from 'fs';
+import { promisify } from 'util';
 
 const readFileAsync = promisify(readFile);
 const writeFileAsync = promisify(writeFile);
@@ -24,13 +24,30 @@ export class Migrator {
   async run() {
     const callDirectory = process.cwd();
     const directoryWalker = new FileReader();
-    const pcssFiles = directoryWalker.getFiles(callDirectory);
+    const pcssFiles = directoryWalker.getFilePaths(callDirectory);
 
+    // TODO: как себя поведет на 10000 обработок файлов? Надо бы разбить на чанки
+    const beforeStartPromises = pcssFiles.map((filePath) => {
+      return this.beforeStartProcess(filePath);
+    });
+
+    await Promise.all(beforeStartPromises);
+
+    // TODO: Promise.all, но аккуратно, с чанками. И непонятно, как тесты править
     for (const filePath of pcssFiles) {
-      const fileContent = await readFileAsync(filePath, 'utf8');
-      const newFileContent = this.converter.convertText(fileContent);
-
-      await writeFileAsync(newFileContent, filePath);
+      await this.migrate(filePath);
     }
+  }
+
+  private async beforeStartProcess(filePath: string) {
+    const fileContent = await readFileAsync(filePath, 'utf8');
+    this.converter.beforeStartMigrationProcess(fileContent);
+  }
+
+  private async migrate(filePath: string) {
+    const fileContent = await readFileAsync(filePath, 'utf8');
+    const newFileContent = this.converter.convertText(fileContent);
+
+    await writeFileAsync(filePath, newFileContent);
   }
 }

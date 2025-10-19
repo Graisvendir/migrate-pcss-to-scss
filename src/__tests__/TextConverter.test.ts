@@ -24,6 +24,11 @@ describe('test', () => {
       'utf8',
     );
 
+    migrator.beforeStartMigrationProcess(variablesContent);
+    migrator.beforeStartMigrationProcess(simpleContent);
+    migrator.beforeStartMigrationProcess(tsContent);
+    migrator.beforeStartMigrationProcess(tsxContent);
+
     expect(migrator.convertText(variablesContent)).toMatchSnapshot(
       'variablesContent',
     );

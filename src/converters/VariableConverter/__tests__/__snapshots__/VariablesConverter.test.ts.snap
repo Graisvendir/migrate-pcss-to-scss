@@ -1,3 +1,12 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`convert > Конвертация переменной из другого файла 1`] = `
+"@import "../variables.pcss";
+
+.some-widget {
+  display: flex;
+  padding: $spacing_unit;
+}"
+`;
+
 exports[`replaceVarDefinition > Несколько переменных в одной строке 1`] = `"padding: calc(var(--spacing-unit) * $padding_multiplier) calc(var(--spacing-unit) * $padding_multiplier); // Эти коменты тоже нельзя терять"`;

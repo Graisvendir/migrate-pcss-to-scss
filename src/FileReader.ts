@@ -1,12 +1,12 @@
-const { readdirSync, statSync } = require('fs');
-const { extname, join } = require('path');
+import { readdirSync, statSync } from 'fs';
+import { extname, join } from 'path';
 
 export class FileReader {
   /**
    * Get file list.
    * Recursively walk by tree. BFS.
    */
-  public getFiles(dir: string): string[] {
+  public getFilePaths(dir: string): string[] {
     return this.processDirectory(dir, dir);
   }
 
@@ -14,14 +14,18 @@ export class FileReader {
     const files = readdirSync(currentDir);
     const collectedFilePaths: string[] = [];
 
-    // TODO: где бы типизацию взять?
     files.forEach((file) => {
       const fullPath = join(currentDir, file);
       const stat = statSync(fullPath);
 
       if (stat.isDirectory()) {
         collectedFilePaths.push(...this.processDirectory(fullPath, baseDir));
-      } else if (extname(file) === '.pcss') {
+        return;
+      }
+
+      const fileExtension = extname(file);
+
+      if (['.pcss', '.scss'].includes(fileExtension)) {
         collectedFilePaths.push(fullPath);
       }
     });
