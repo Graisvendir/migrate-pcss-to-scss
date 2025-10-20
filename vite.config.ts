@@ -20,6 +20,7 @@ export default defineConfig({
     environment: 'node',
     watch: false,
     coverage: {
+      include: ['src/**/*.ts'],
       thresholds: {
         lines: 90,
       },
