@@ -1,8 +1,7 @@
 const mocks = vi.hoisted(() => {
   return {
-    writeFileMock: vi.fn((_file, _data, callback) => {
-      callback(null);
-    }),
+    writeFileMock: vi.fn((_file, _data) => {}),
+    unlink: vi.fn((_file) => {}),
   };
 });
 
@@ -11,7 +10,11 @@ vi.mock('fs', async () => {
 
   return {
     ...origin,
-    writeFile: mocks.writeFileMock,
+    promises: {
+      ...origin.promises,
+      writeFile: mocks.writeFileMock,
+      unlink: mocks.writeFileMock,
+    },
   };
 });
 

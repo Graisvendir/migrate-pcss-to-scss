@@ -1,11 +1,7 @@
 import { TextConverter } from './TextConverter';
 import { FileReader } from './FileReader';
 
-import { readFile, writeFile } from 'fs';
-import { promisify } from 'util';
-
-const readFileAsync = promisify(readFile);
-const writeFileAsync = promisify(writeFile);
+import { promises } from 'fs';
 
 export class Migrator {
   private converter: TextConverter;
@@ -40,14 +36,14 @@ export class Migrator {
   }
 
   private async beforeStartProcess(filePath: string) {
-    const fileContent = await readFileAsync(filePath, 'utf8');
+    const fileContent = await promises.readFile(filePath, 'utf8');
     this.converter.beforeStartMigrationProcess(fileContent);
   }
 
   private async migrate(filePath: string) {
-    const fileContent = await readFileAsync(filePath, 'utf8');
+    const fileContent = await promises.readFile(filePath, 'utf8');
     const newFileContent = this.converter.convertText(fileContent);
 
-    await writeFileAsync(filePath, newFileContent);
+    await promises.writeFile(filePath, newFileContent);
   }
 }

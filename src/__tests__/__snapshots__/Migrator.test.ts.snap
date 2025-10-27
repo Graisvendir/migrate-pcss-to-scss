@@ -165,7 +165,6 @@ $desktop: "(width >= 1024px)";
     background: #e0e0ff;
   }
 }",
-    [Function],
   ],
   [
     "src/__tests__/test-files/variables.pcss",
@@ -184,7 +183,6 @@ $transition_time: 0.3s;
 $animation_time: $transition_time;
 
 ",
-    [Function],
   ],
   [
     "src/__tests__/test-files/widget/_common.pcss",
@@ -194,7 +192,6 @@ $animation_time: $transition_time;
   display: flex;
   padding: $spacing_unit;
 }",
-    [Function],
   ],
   [
     "src/__tests__/test-files/widget/rtl.pcss",
@@ -203,7 +200,6 @@ $animation_time: $transition_time;
 .some-widget {
   direction: rtl;
 }",
-    [Function],
   ],
 ]
 `;
