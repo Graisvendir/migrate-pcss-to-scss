@@ -5,7 +5,7 @@ try {
   const { FilesRenamer } = require('../dist/index.js');
 
   const filesRenamer = new FilesRenamer();
-  filesRenamer.run();
+  await filesRenamer.run();
 } catch (err) {
   console.error('Failed to run files renamer CLI:', err);
   process.exit(1);

@@ -5,7 +5,7 @@ try {
   const { Migrator } = require('../dist/index.js');
 
   const migrator = new Migrator();
-  migrator.run();
+  await migrator.run();
 } catch (err) {
   console.error('Failed to run migrator CLI:', err);
   process.exit(1);
