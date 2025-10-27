@@ -1,5 +1,4 @@
 import { ImportsConverter } from './converters/ImportsConverter';
-import { CalculationsConverter } from './converters/CalculationsConverter';
 import { InterpolationConverter } from './converters/InterpolationConverter';
 import { MediaQueriesConverter } from './converters/MediaQueriesConverter';
 import { MixinsConverter } from './converters/MixinsConverter';
@@ -21,7 +20,6 @@ export class TextConverter {
     this.converters = [
       new ImportsConverter(),
       new InterpolationConverter(),
-      new CalculationsConverter(), // TODO
       new MediaQueriesConverter(),
       new MixinsConverter(),
       variableConverter,
