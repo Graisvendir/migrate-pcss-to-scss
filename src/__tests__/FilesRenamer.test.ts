@@ -1,13 +1,8 @@
 const mocks = vi.hoisted(() => {
   return {
-    readFileMock: vi.fn(async (filePath: string, _enc: string) => {
-      return `content of ${filePath}`;
+    renameMock: vi.fn(async (oldPath, newPath) => {
+      return undefined;
     }),
-    writeFileMock: vi.fn(
-      async (_filePath: string, _data: string, _enc: string) => {
-        return undefined;
-      },
-    ),
     getFilePathsMock: vi.fn(() => [] as string[]),
   };
 });
@@ -18,8 +13,7 @@ vi.mock('fs', async () => {
     ...actual,
     promises: {
       ...(actual.promises as object),
-      // readFile: mocks.readFileMock,
-      writeFile: mocks.writeFileMock,
+      rename: mocks.renameMock,
     } as any,
   } as any;
 });
@@ -37,9 +31,9 @@ describe('FilesRenamer', () => {
     const renamer = new FilesRenamer();
     await renamer.run();
 
-    expect(mocks.writeFileMock).toHaveBeenCalledTimes(4);
+    expect(mocks.renameMock).toHaveBeenCalledTimes(4);
     expect(
-      writeFilesSnapshotNormalizer(mocks.writeFileMock.mock),
+      writeFilesSnapshotNormalizer(mocks.renameMock.mock),
     ).toMatchSnapshot();
   });
 });

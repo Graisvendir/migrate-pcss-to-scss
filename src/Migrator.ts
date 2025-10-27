@@ -20,7 +20,10 @@ export class Migrator {
   async run() {
     const callDirectory = process.cwd();
     const directoryWalker = new FileReader();
-    const pcssFiles = directoryWalker.getFilePaths(callDirectory);
+    const pcssFiles = directoryWalker.getFilePaths(callDirectory, [
+      '.pcss',
+      '.scss',
+    ]);
 
     // TODO: как себя поведет на 10000 обработок файлов? Надо бы разбить на чанки
     const beforeStartPromises = pcssFiles.map((filePath) => {
